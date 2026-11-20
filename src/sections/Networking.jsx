@@ -1,49 +1,69 @@
 import { motion } from "framer-motion";
 import {
+  Cable,
   Network,
   Router,
-  Cable,
   Server,
   ShieldCheck,
-  Monitor,
+  Radio,
 } from "lucide-react";
 
-const networkingTopics = [
+const protocolGroups = [
   {
     icon: Network,
-    title: "OSI & TCP/IP Models",
+    title: "Addressing & control",
+    protocols: ["IPv4", "IPv6", "ARP", "ICMP"],
     description:
-      "Understanding network communication layers, protocols and data transmission.",
-  },
-  {
-    icon: Router,
-    title: "Routing & Switching",
-    description:
-      "Learning how routers and switches connect devices and forward network traffic.",
+      "Addressing, neighbor discovery, and reachability diagnostics.",
   },
   {
     icon: Cable,
-    title: "IP Addressing & Subnetting",
+    title: "Transport",
+    protocols: ["TCP", "UDP"],
     description:
-      "Practicing IPv4 addressing, subnet masks, CIDR and network calculations.",
+      "Reliable and connectionless transport used by networked applications.",
   },
   {
     icon: Server,
-    title: "Network Services",
+    title: "Network services",
+    protocols: ["DNS", "DHCP", "NTP"],
     description:
-      "Exploring DNS, DHCP and other essential network services.",
+      "Name resolution, automatic address assignment, and time synchronization.",
+  },
+  {
+    icon: Router,
+    title: "Routing",
+    protocols: ["RIP", "OSPF", "BGP"],
+    description:
+      "Route selection and exchange within and between networks.",
+  },
+  {
+    icon: Network,
+    title: "Switching",
+    protocols: ["VLAN / 802.1Q", "STP", "RSTP"],
+    description:
+      "Network segmentation and loop prevention at the link layer.",
   },
   {
     icon: ShieldCheck,
-    title: "Network Security",
+    title: "Access & management",
+    protocols: ["SSH", "SNMP", "Syslog"],
     description:
-      "Building foundational knowledge of network security and protection.",
+      "Secure device access, monitoring, and event collection.",
   },
   {
-    icon: Monitor,
-    title: "Practical Networking",
+    icon: Radio,
+    title: "Application & file transfer",
+    protocols: ["HTTP", "HTTPS", "SMTP", "FTP", "SFTP"],
     description:
-      "Creating and testing network topologies using Cisco Packet Tracer.",
+      "Common protocols for web traffic, email, and file transfer.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security protocols",
+    protocols: ["TLS", "IPsec", "802.1X"],
+    description:
+      "Encryption, secure tunnels, and network access control.",
   },
 ];
 
@@ -51,76 +71,62 @@ const Networking = () => {
   return (
     <section id="networking" className="bg-slate-950 px-6 py-24">
       <div className="mx-auto max-w-6xl">
-
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-14 text-center"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            Exploring Network Engineering
+            Protocols to know
           </p>
-
           <h2 className="text-4xl font-bold text-white md:text-5xl">
             Computer <span className="text-cyan-400">Networking</span>
           </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">
-            I am developing my knowledge of computer networking through
-            structured learning and hands-on practice. My focus includes
-            network fundamentals, infrastructure and troubleshooting.
+          <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-500">
+            A practical protocol map for junior and intermediate network
+            engineering, from IP fundamentals and core services to routing,
+            switching, and operations.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {networkingTopics.map((topic, index) => {
-            const Icon = topic.icon;
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {protocolGroups.map((group, index) => {
+            const Icon = group.icon;
 
             return (
-              <motion.div
-                key={topic.title}
-                initial={{ opacity: 0, y: 30 }}
+              <motion.article
+                key={group.title}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
                 viewport={{ once: true }}
-                className="rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-400"
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
               >
-                <div className="mb-5 inline-flex rounded-xl bg-cyan-400/10 p-4">
-                  <Icon className="h-8 w-8 text-cyan-400" />
-                </div>
-
-                <h3 className="mb-3 text-xl font-bold text-white">
-                  {topic.title}
+                <span className="mx-auto mb-5 inline-flex rounded-xl bg-emerald-50 p-3 text-emerald-700">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {group.title}
                 </h3>
-
-                <p className="text-sm leading-7 text-slate-400">
-                  {topic.description}
+                <p className="mt-2 text-sm leading-6 text-slate-500">
+                  {group.description}
                 </p>
-              </motion.div>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  {group.protocols.map((protocol) => (
+                    <span
+                      key={protocol}
+                      className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800"
+                    >
+                      {protocol}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
             );
           })}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mt-12 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-8 text-center"
-        >
-          <h3 className="mb-3 text-2xl font-bold text-white">
-            Learning Through Practice
-          </h3>
-
-          <p className="mx-auto max-w-2xl leading-7 text-slate-400">
-            I believe practical experience is essential to understanding
-            networking. I use Cisco Packet Tracer to explore network
-            configurations, device connectivity and troubleshooting.
-          </p>
-        </motion.div>
-
       </div>
     </section>
   );

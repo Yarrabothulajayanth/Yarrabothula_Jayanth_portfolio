@@ -1,13 +1,5 @@
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Download,
-  Code2,
-  Network,
-  BrainCircuit,
-  Terminal,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 
 function Hero() {
   return (
@@ -31,7 +23,7 @@ function Hero() {
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
             <span className="text-sm font-medium text-emerald-700">
-              Associate Software Engineer@infomatrix
+              Associate Software Engineer · Infomatrix Digital Solutions
             </span>
           </div>
 
@@ -47,27 +39,21 @@ function Hero() {
 
           {/* Designation */}
           <h2 className="mt-5 text-2xl font-bold leading-relaxed text-slate-700 md:text-3xl">
-            Full Stack Developer
-            <span className="text-emerald-600"> & </span>
-            Technology Enthusiast
+            Software engineer with a data science foundation
           </h2>
 
           {/* Description */}
           <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-            AI and Data Science graduate with an interest in building
-            modern web applications, exploring Artificial Intelligence,
-            and understanding computer networking technologies.
-            Passionate about learning and developing practical solutions.
+            I enjoy building practical applications and exploring how
+            networks and data bring ideas together.
           </p>
 
           {/* Technology Tags */}
           <div className="mt-7 flex flex-wrap gap-3">
             {[
-              "React.js",
-              "JavaScript",
-              "Python",
-              "SQL",
-              "Networking",
+              "Software development",
+              "Computer networks",
+              "Data & AI",
             ].map((skill) => (
               <span
                 key={skill}
@@ -131,7 +117,7 @@ function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9 }}
-          className="mx-auto w-full max-w-md"
+          className="hero-profile-card mx-auto w-full max-w-md"
         >
           <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60">
 
@@ -146,85 +132,27 @@ function Hero() {
               </div>
             </div>
 
-            {/* Card Header */}
-            <div className="mb-6 flex items-center justify-between">
-              <div className="flex gap-2">
-                <span className="h-3 w-3 rounded-full bg-red-400" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                <span className="h-3 w-3 rounded-full bg-emerald-500" />
-              </div>
-
-              <span className="text-xs font-medium text-slate-400">
-                developer.profile
-              </span>
-            </div>
-
-            {/* Developer Information */}
-            <div className="mb-6 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-5">
-
-              <p className="mb-3 font-mono text-sm font-semibold text-emerald-700">
-                const developer = {"{"}
+            <div className="mt-6">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700">
+                Associate Software Engineer
               </p>
-
-              <div className="space-y-3 pl-5 font-mono text-sm">
-                <p>
-                  <span className="text-purple-600">name:</span>{" "}
-                  <span className="text-emerald-700">"Yarrabothula Jayanth"</span>
-                </p>
-
-                <p>
-                  <span className="text-purple-600">role:</span>{" "}
-                  <span className="text-emerald-700">"Associate Software Engineer"</span>
-                </p>
-
-                <p>
-                  <span className="text-purple-600">degree:</span>{" "}
-                  <span className="text-emerald-700">"AI & Data Science"</span>
-                </p>
-
-                <p>
-                  <span className="text-purple-600">interests:</span>{" "}
-                  <span className="text-emerald-700">["Web", "AI", "Networks"]</span>
-                </p>
-              </div>
-
-              <p className="mt-3 font-mono text-sm font-semibold text-emerald-700">
-                {"}"}
+              <p className="mt-2 text-slate-600">
+                Infomatrix Digital Solutions
               </p>
-            </div>
-
-            {/* Interest Cards */}
-            <div className="grid grid-cols-3 gap-3">
-
-              <div className="rounded-xl border border-slate-200 bg-white p-3 text-center transition hover:border-emerald-300 hover:shadow-md">
-                <Code2 className="mx-auto mb-2 text-emerald-600" size={24} />
-                <p className="text-xs font-medium text-slate-600">
-                  Development
-                </p>
+              <p className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-500">
+                <MapPin size={16} aria-hidden="true" />
+                Ananthapur, Andhra Pradesh
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {["Software", "Networking", "Data"].map((focus) => (
+                  <span
+                    key={focus}
+                    className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700"
+                  >
+                    {focus}
+                  </span>
+                ))}
               </div>
-
-              <div className="rounded-xl border border-slate-200 bg-white p-3 text-center transition hover:border-emerald-300 hover:shadow-md">
-                <BrainCircuit className="mx-auto mb-2 text-purple-600" size={24} />
-                <p className="text-xs font-medium text-slate-600">
-                  AI & Data
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 bg-white p-3 text-center transition hover:border-emerald-300 hover:shadow-md">
-                <Network className="mx-auto mb-2 text-emerald-600" size={24} />
-                <p className="text-xs font-medium text-slate-600">
-                  Networking
-                </p>
-              </div>
-            </div>
-
-            {/* Bottom Information */}
-            <div className="mt-5 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <Terminal size={18} className="text-emerald-600" />
-              <span className="text-xs text-slate-500">
-                Building skills through practical projects
-              </span>
-              <Sparkles size={16} className="ml-auto text-emerald-500" />
             </div>
           </div>
         </motion.div>

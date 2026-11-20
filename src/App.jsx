@@ -2,8 +2,9 @@ import Navbar from "./Components/Navbar.jsx";
 import Hero from "./sections/Hero.jsx";
 import About from "./sections/About.jsx";
 import Skills from "./sections/Skills.jsx";
-import Netwoking from "./sections/Networking.jsx";
+import Networking from "./sections/Networking.jsx";
 import Experience from "./sections/Experience.jsx";
+import Education from "./sections/Education.jsx";
 import Projects from "./sections/Projects.jsx";
 import Certifications from "./sections/Certifications.jsx";
 import Contact from "./sections/contact.jsx";
@@ -16,14 +17,15 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />     
-    <Skills />  
-      <Netwoking /> 
-      <Experience />  
-      <Projects />
-      <Certifications />
-      <Contact />
-      <Footer />
+        <About />
+        <Skills />
+        <Networking />
+        <Experience />
+        <Education />
+        <Projects />
+        <Certifications />
+        <Contact />
+        <Footer />
       </main>
     </div>
   );

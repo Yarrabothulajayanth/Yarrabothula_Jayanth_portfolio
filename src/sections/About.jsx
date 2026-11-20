@@ -16,17 +16,17 @@ const About = () => {
     {
       icon: BriefcaseBusiness,
       title: "Current Role",
-      description: "Associate Software Engineer at Infomatrix",
+      description: "Associate Software Engineer at Infomatrix Digital Solutions",
     },
     {
       icon: Code,
-      title: "Development",
-      description: "Learning Full Stack Development and modern web technologies",
+      title: "Software",
+      description: "Growing as an engineer through practical software development",
     },
     {
       icon: Network,
-      title: "Networking",
-      description: "Exploring computer networks, routing and switching",
+      title: "Interests",
+      description: "Computer networking, data, and applied AI",
     },
   ];
 
@@ -65,18 +65,16 @@ const About = () => {
             </h3>
 
             <p className="mb-5 leading-8 text-slate-600">
-              I am an Artificial Intelligence and Data Science graduate
-              with an interest in building practical technology solutions.
-              Currently, I am working as an Associate Software Engineer
-              at Infomatrix, where I am developing my skills in Full Stack
-              Development.
+              I am an AI and Data Science graduate working as an Associate
+              Software Engineer at Infomatrix Digital Solutions. I like
+              understanding how things work, then using that knowledge to
+              build useful technology.
             </p>
 
             <p className="leading-8 text-slate-600">
-              Along with software development, I am exploring Artificial
-              Intelligence, Data Science, and Computer Networking.
-              I enjoy learning new technologies, solving problems, and
-              turning ideas into useful applications.
+              My interests span software development, computer networking,
+              and data. I am still learning, and I value clear thinking,
+              hands-on practice, and solutions that are useful to real people.
             </p>
           </motion.div>
 

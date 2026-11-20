@@ -1,108 +1,85 @@
 import { motion } from "framer-motion";
-import { BriefcaseBusiness, GraduationCap, Code2 } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 
 const experiences = [
   {
-    icon: BriefcaseBusiness,
-    type: "Professional Experience",
     role: "Associate Software Engineer",
-    company: "Infomatrix",
-    period: "2026 – Present",
+    company: "Infomatrix Digital Solutions",
+    period: "Oct 2026 – Present",
     description:
-      "Currently undergoing professional training focused on Full Stack Development, building practical knowledge of web technologies and application development.",
+      "Growing my software engineering experience at Infomatrix Digital Solutions.",
     technologies: ["HTML", "CSS", "JavaScript", "React", "Bootstrap"],
+    type: "Current role",
   },
   {
-    icon: GraduationCap,
-    type: "Education",
-    role: "B.Tech – Artificial Intelligence & Data Science",
-    company: "Annamacharya Institute of Technology & Sciences",
-    period: "2022 – 2026",
+    role: "Data Science Intern",
+    company: "Cognifyz Technologies",
+    period: "Jan 2026 – Oct 2026",
     description:
-      "Completed undergraduate studies with a focus on artificial intelligence, data science, programming and technology-driven problem solving.",
-    technologies: ["Python", "SQL", "Machine Learning", "Data Science"],
+      "Completed a data science internship at Cognifyz Technologies.",
+    technologies: [],
+    type: "Internship",
   },
 ];
 
 const Experience = () => {
   return (
     <section id="experience" className="bg-slate-900 px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-
+      <div className="mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          className="mx-auto mb-14 max-w-2xl text-center"
         >
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            My Professional Journey
+            Where I have worked
           </p>
-
           <h2 className="text-4xl font-bold text-white md:text-5xl">
-            Experience & <span className="text-cyan-400">Education</span>
+            Professional Experience
           </h2>
         </motion.div>
 
-        <div className="relative space-y-8">
-          <div className="absolute bottom-0 left-6 top-0 hidden w-px bg-slate-700 sm:block" />
-
-          {experiences.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={item.role}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                viewport={{ once: true }}
-                className="relative sm:pl-20"
-              >
-                <div className="absolute left-0 top-6 hidden rounded-full border border-cyan-400 bg-slate-900 p-3 sm:block">
-                  <Icon className="h-6 w-6 text-cyan-400" />
-                </div>
-
-                <div className="rounded-2xl border border-slate-700 bg-slate-950 p-7 transition hover:border-cyan-400">
-                  <p className="mb-3 text-sm font-semibold text-cyan-400">
-                    {item.type}
-                  </p>
-
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <h3 className="text-xl font-bold text-white">
-                      {item.role}
-                    </h3>
-
-                    <span className="text-sm text-slate-400">
-                      {item.period}
+        <div className="space-y-6">
+          {experiences.map((item, index) => (
+            <motion.article
+              key={item.company}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="rounded-2xl border border-slate-200 bg-white p-7 transition hover:border-emerald-300 hover:shadow-lg sm:p-8"
+            >
+              <span className="mx-auto mb-5 inline-flex rounded-xl bg-emerald-50 p-3 text-emerald-700">
+                <BriefcaseBusiness size={24} aria-hidden="true" />
+              </span>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                {item.type}
+              </p>
+              <h3 className="text-2xl font-bold text-slate-900">
+                {item.role}
+              </h3>
+              <p className="mt-2 font-medium text-slate-600">{item.company}</p>
+              <p className="mt-2 text-sm text-slate-500">{item.period}</p>
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600">
+                {item.description}
+              </p>
+              {item.technologies.length > 0 && (
+                <div className="mt-6 flex flex-wrap justify-center gap-2">
+                  {item.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800"
+                    >
+                      {technology}
                     </span>
-                  </div>
-
-                  <p className="mb-4 mt-2 font-medium text-slate-300">
-                    {item.company}
-                  </p>
-
-                  <p className="mb-6 text-sm leading-7 text-slate-400">
-                    {item.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {item.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-cyan-300"
-                      >
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-              </motion.div>
-            );
-          })}
+              )}
+            </motion.article>
+          ))}
         </div>
-
       </div>
     </section>
   );

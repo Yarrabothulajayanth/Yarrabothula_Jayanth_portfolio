@@ -7,6 +7,7 @@ import {
   BarChart3,
   ShoppingBag,
   Code2,
+  Monitor,
 } from "lucide-react";
 
 const projects = [
@@ -17,7 +18,7 @@ const projects = [
       "An AI-based project that analyzes social media data to identify patterns associated with mental health conditions using Natural Language Processing and Machine Learning techniques.",
     technologies: ["Python", "Machine Learning", "NLP", "BERT", "XGBoost"],
     icon: BrainCircuit,
-    github: "",
+    github: "https://github.com/Yarrabothulajayanth/mental-disorder-detection",
     demo: "",
   },
   {
@@ -27,7 +28,7 @@ const projects = [
       "An AI-powered healthcare assistant developed using IBM Granite to provide healthcare-related information and first-aid guidance through an interactive interface.",
     technologies: ["Python", "IBM Granite", "Hugging Face", "Gradio"],
     icon: Activity,
-    github: "",
+    github: "https://github.com/Yarrabothulajayanth/intelligent-health-care-assitant",
     demo: "",
   },
   {
@@ -37,7 +38,7 @@ const projects = [
       "An interactive Power BI dashboard that presents sales performance, profit trends and business insights through data visualization.",
     technologies: ["Power BI", "Excel", "Data Analysis"],
     icon: BarChart3,
-    github: "",
+    github: "https://github.com/Yarrabothulajayanth/Superstore---sales---Dashboard",
     demo: "",
   },
   {
@@ -47,7 +48,17 @@ const projects = [
       "A responsive e-commerce website interface featuring product sections, navigation, promotional banners and organized product layouts.",
     technologies: ["HTML", "CSS", "Bootstrap"],
     icon: ShoppingBag,
-    github: "",
+    github: "https://github.com/Yarrabothulajayanth/Shopeasy",
+    demo: "",
+  },
+  {
+    title: "Personal Portfolio Website",
+    category: "Web Development",
+    description:
+      "A responsive portfolio website presenting my background, experience, skills, projects, and certifications.",
+    technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+    icon: Monitor,
+    github: "https://github.com/Yarrabothulajayanth/developer-portfolio",
     demo: "",
   },
 ];
@@ -103,7 +114,11 @@ const Projects = () => {
                   delay: index * 0.1,
                 }}
                 viewport={{ once: true }}
-                className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-400"
+                className={`group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-400 ${
+                  index === projects.length - 1
+                    ? "md:col-span-2 md:mx-auto md:w-1/2"
+                    : ""
+                }`}
               >
 
                 {/* Icon and Category */}
@@ -149,24 +164,19 @@ const Projects = () => {
 
                 {/* Project Links */}
 
-                <div className="flex items-center gap-6 border-t border-slate-800 pt-5">
+                <div className="border-t border-slate-800 pt-5">
 
                   {project.github ? (
                     <a
                       href={project.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="flex items-center gap-2 text-sm text-slate-300 transition hover:text-cyan-400"
                     >
                       <Code2 size={18} />
                       Source Code
                     </a>
-                  ) : (
-                    <span className="flex items-center gap-2 text-sm text-slate-500">
-                      <Code2 size={18} />
-                      Source Code
-                    </span>
-                  )}
+                  ) : null}
 
                   {project.demo ? (
                     <a
@@ -178,10 +188,11 @@ const Projects = () => {
                       <ExternalLink size={18} />
                       Live Demo
                     </a>
-                  ) : (
-                    <span className="flex items-center gap-2 text-sm text-slate-500">
-                      <ExternalLink size={18} />
-                      Live Demo
+                  ) : null}
+
+                  {!project.github && !project.demo && (
+                    <span className="text-sm text-slate-500">
+                      Project links coming soon
                     </span>
                   )}
 

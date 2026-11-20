@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 function Footer() {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 px-6 py-8">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 text-center">
 
         {/* Logo */}
         <motion.div

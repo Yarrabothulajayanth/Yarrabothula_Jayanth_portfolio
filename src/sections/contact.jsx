@@ -1,6 +1,17 @@
 import { motion } from "framer-motion";
 
 const Contact = () => {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(formData.get("Subject"));
+    const body = encodeURIComponent(
+      `From: ${formData.get("Name")} (${formData.get("Email")})\n\n${formData.get("Message")}`,
+    );
+
+    window.location.href = `mailto:yarrabothula1000@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <section id="contact" className="bg-slate-900 px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -21,9 +32,8 @@ const Contact = () => {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">
-            Interested in working together or discussing technology?
-            Feel free to contact me. I'm always open to learning
-            opportunities and professional connections.
+            Interested in software, networking, or data? I would be glad to
+            connect and hear what you are working on.
           </p>
         </motion.div>
 
@@ -80,7 +90,9 @@ const Contact = () => {
 
                 <div>
                   <p className="text-sm text-slate-400">Location</p>
-                  <p className="font-medium text-white">India</p>
+                  <p className="font-medium text-white">
+                    Ananthapur, Andhra Pradesh, India
+                  </p>
                 </div>
               </div>
 
@@ -101,18 +113,17 @@ const Contact = () => {
             </h3>
 
             <form
-              action="mailto:yarrabothula1000@gmail.com"
-              method="POST"
-              encType="text/plain"
+              onSubmit={handleSubmit}
               className="space-y-5"
             >
 
               <div>
-                <label className="mb-2 block text-sm text-slate-300">
+                <label htmlFor="contact-name" className="mb-2 block text-sm text-slate-300">
                   Your Name
                 </label>
 
                 <input
+                  id="contact-name"
                   type="text"
                   name="Name"
                   placeholder="Enter your name"
@@ -122,11 +133,12 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm text-slate-300">
+                <label htmlFor="contact-email" className="mb-2 block text-sm text-slate-300">
                   Your Email
                 </label>
 
                 <input
+                  id="contact-email"
                   type="email"
                   name="Email"
                   placeholder="Enter your email"
@@ -136,11 +148,12 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm text-slate-300">
+                <label htmlFor="contact-subject" className="mb-2 block text-sm text-slate-300">
                   Subject
                 </label>
 
                 <input
+                  id="contact-subject"
                   type="text"
                   name="Subject"
                   placeholder="Enter subject"
@@ -150,11 +163,12 @@ const Contact = () => {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm text-slate-300">
+                <label htmlFor="contact-message" className="mb-2 block text-sm text-slate-300">
                   Message
                 </label>
 
                 <textarea
+                  id="contact-message"
                   name="Message"
                   rows="4"
                   placeholder="Write your message..."
@@ -167,7 +181,7 @@ const Contact = () => {
                 type="submit"
                 className="w-full rounded-lg bg-cyan-400 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
               >
-                Send Message →
+                Open email app →
               </button>
 
             </form>
