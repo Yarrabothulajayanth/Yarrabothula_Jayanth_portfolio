@@ -3,15 +3,17 @@ import {
   Code2,
   BrainCircuit,
   Network,
-  Database,
-  Globe,
   Terminal,
+  ArrowUpRight,
 } from "lucide-react";
 
 const skillCategories = [
   {
+    number: "01",
     title: "Full Stack Development",
-    description: "Building responsive websites and web applications.",
+    subtitle: "Frontend & Backend",
+    description:
+      "Building responsive and interactive web applications using modern development technologies.",
     icon: Code2,
     skills: [
       "HTML5",
@@ -25,8 +27,11 @@ const skillCategories = [
     ],
   },
   {
+    number: "02",
     title: "AI & Data Science",
-    description: "Working with data, machine learning and AI technologies.",
+    subtitle: "Data & Intelligence",
+    description:
+      "Exploring data analytics, machine learning techniques and AI-powered applications.",
     icon: BrainCircuit,
     skills: [
       "Python",
@@ -40,8 +45,11 @@ const skillCategories = [
     ],
   },
   {
+    number: "03",
     title: "Computer Networking",
-    description: "Learning network infrastructure and communication.",
+    subtitle: "Infrastructure & Connectivity",
+    description:
+      "Understanding network architecture, communication protocols and routing technologies.",
     icon: Network,
     skills: [
       "TCP/IP",
@@ -55,8 +63,11 @@ const skillCategories = [
     ],
   },
   {
+    number: "04",
     title: "Tools & Technologies",
-    description: "Tools used for development and technical learning.",
+    subtitle: "Development Environment",
+    description:
+      "Using essential development tools and platforms for coding, testing and productivity.",
     icon: Terminal,
     skills: [
       "VS Code",
@@ -73,73 +84,139 @@ const skillCategories = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="bg-slate-900 px-6 py-24">
-      <div className="mx-auto max-w-6xl">
+    <section
+      id="skills"
+      className="relative w-full overflow-hidden bg-slate-50 px-5 py-24 sm:px-8 lg:px-10"
+    >
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-emerald-100/50 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -left-32 h-80 w-80 rounded-full bg-emerald-100/40 blur-3xl" />
 
+      <div className="relative mx-auto w-full max-w-6xl">
+
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-14 text-center"
+          className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            My Technical Expertise
-          </p>
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            What I Work With
+          </span>
 
-          <h2 className="text-4xl font-bold text-white md:text-5xl">
-            My <span className="text-cyan-400">Skills</span>
+          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl">
+            Technical{" "}
+            <span className="text-emerald-600">Skills</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">
-            My technical skill set covers software development,
-            artificial intelligence, data science and computer networking.
-            I continuously work on improving my knowledge through
-            practical learning and projects.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
+            A combination of development, artificial intelligence,
+            data science and networking skills that I continuously
+            strengthen through hands-on learning and practical projects.
           </p>
         </motion.div>
 
-        <div className="grid gap-7 md:grid-cols-2">
+        {/* Skills Cards */}
+        <div className="grid w-full grid-cols-1 gap-7 md:grid-cols-2">
           {skillCategories.map((category, index) => {
             const Icon = category.icon;
 
             return (
               <motion.div
-                key={category.title}
+                key={category.number}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.12,
+                }}
                 viewport={{ once: true }}
-                className="rounded-2xl border border-slate-700 bg-slate-950 p-7 transition duration-300 hover:-translate-y-2 hover:border-cyan-400"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/5 md:p-9"
               >
-                <div className="mb-5 flex items-center gap-4">
-                  <div className="rounded-xl bg-cyan-400/10 p-3">
-                    <Icon className="h-8 w-8 text-cyan-400" />
+                {/* Top Accent */}
+                <div className="absolute left-0 top-0 h-1 w-0 bg-emerald-500 transition-all duration-500 group-hover:w-full" />
+
+                {/* Card Header */}
+                <div className="mb-7 flex items-start justify-between">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 transition-colors duration-300 group-hover:bg-emerald-100">
+                    <Icon
+                      size={29}
+                      className="text-emerald-600"
+                      strokeWidth={1.8}
+                    />
                   </div>
 
-                  <h3 className="text-xl font-bold text-white">
-                    {category.title}
-                  </h3>
+                  <span className="text-4xl font-bold tracking-tight text-slate-100 transition-colors duration-300 group-hover:text-emerald-100">
+                    {category.number}
+                  </span>
                 </div>
 
-                <p className="mb-6 text-sm leading-6 text-slate-400">
-                  {category.description}
-                </p>
+                {/* Card Content */}
+                <div className="mb-7">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-emerald-600">
+                    {category.subtitle}
+                  </p>
 
-                <div className="flex flex-wrap gap-3">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300 transition hover:border-cyan-400 hover:text-cyan-400"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  <h3 className="mb-4 text-2xl font-bold tracking-tight text-slate-900">
+                    {category.title}
+                  </h3>
+
+                  <p className="min-h-[72px] text-sm leading-7 text-slate-500">
+                    {category.description}
+                  </p>
+                </div>
+
+                {/* Divider */}
+                <div className="mb-6 h-px w-full bg-slate-100" />
+
+                {/* Skills */}
+                <div className="mt-auto">
+                  <p className="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+                    Technologies & Skills
+                  </p>
+
+                  <div className="flex flex-wrap gap-2.5">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 transition-all duration-300 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Arrow */}
+                <div className="mt-7 flex justify-end">
+                  <ArrowUpRight
+                    size={20}
+                    className="text-slate-300 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-emerald-600"
+                  />
                 </div>
               </motion.div>
             );
           })}
         </div>
+
+        {/* Bottom Note */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          className="mt-14 text-center"
+        >
+          <p className="text-sm font-medium text-slate-500">
+            Always learning. Always building.{" "}
+            <span className="font-semibold text-emerald-600">
+              Always improving.
+            </span>
+          </p>
+        </motion.div>
 
       </div>
     </section>

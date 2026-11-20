@@ -1,17 +1,73 @@
 @import "tailwindcss";
 
+/* Global Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
+/* Body Styling */
 body {
-  font-family: Arial, sans-serif;
-  background: #080c16;
-  color: white;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* Selection Color */
+::selection {
+  background-color: #a7f3d0;
+  color: #064e3b;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+/* Green Gradient */
+.green-gradient {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+/* Section Styling */
+.section-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 90px 24px;
+}
+
+/* Card Styling */
+.modern-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(5, 150, 105, 0.10);
+  border-color: #a7f3d0;
+}
+
+/* Responsive Spacing */
+@media (max-width: 768px) {
+  .section-container {
+    padding: 65px 20px;
+  }
 }
