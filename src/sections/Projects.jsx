@@ -58,7 +58,7 @@ const projects = [
       "A responsive portfolio website presenting my background, experience, skills, projects, and certifications.",
     technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
     icon: Monitor,
-    github: "https://github.com/Yarrabothulajayanth/developer-portfolio",
+    github: "https://github.com/Yarrabothulajayanth/developer-portfolio.git",
     demo: "",
   },
 ];
