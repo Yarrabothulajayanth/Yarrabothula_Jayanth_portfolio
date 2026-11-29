@@ -11,6 +11,24 @@ import {
 } from "lucide-react";
 
 const projects = [
+{
+  title: "SmartBill AI – Retail Billing & Shop Management",
+  category: "Full Stack Development",
+  description:
+    "A full-stack retail billing and shop management application that simplifies product management, customer records, invoice generation, and sales tracking. Includes an AI-powered assistant for business-related queries, with a FastAPI backend and React frontend.",
+  technologies: [
+    "Python",
+    "FastAPI",
+    "React",
+    "TypeScript",
+    "SQLite",
+    "REST APIs",
+    "Gemini AI",
+  ],
+  icon: BrainCircuit,
+  github: "https://github.com/Yarrabothulajayanth/smart_AI-",
+  demo: "https://smartbill-ai-frontend-o672.onrender.com",
+},
   {
     title: "Multi-Modal Mental Disorder Detection",
     category: "Artificial Intelligence",
@@ -21,16 +39,7 @@ const projects = [
     github: "https://github.com/Yarrabothulajayanth/mental-disorder-detection",
     demo: "",
   },
-  {
-    title: "Intelligent Healthcare Assistant",
-    category: "Generative AI",
-    description:
-      "An AI-powered healthcare assistant developed using IBM Granite to provide healthcare-related information and first-aid guidance through an interactive interface.",
-    technologies: ["Python", "IBM Granite", "Hugging Face", "Gradio"],
-    icon: Activity,
-    github: "https://github.com/Yarrabothulajayanth/intelligent-health-care-assitant",
-    demo: "",
-  },
+  
   {
     title: "Superstore Sales Dashboard",
     category: "Data Analytics",
